@@ -12,6 +12,8 @@ import android.view.KeyEvent;
 public class HomeActivity extends Activity {
     private HomeView home;
     private int prefsVersion = Prefs.version;   // settings changed while we were away: start over
+    /** The app that was in the foreground before All Apps opened (for Back to return to it). */
+    public static String lastForegroundPackage;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -19,6 +21,18 @@ public class HomeActivity extends Activity {
         home = new HomeView(this);
         setContentView(home);
         getWindow().setBackgroundDrawable(null);
+        // Remember the app that was in the foreground before All Apps opened, so Back can return to it.
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            java.util.List<android.app.ActivityManager.RecentTaskInfo> tasks = am.getRecentTasks(2, android.app.ActivityManager.RECENT_IGNORE_UNAVAILABLE);
+            if (tasks != null && tasks.size() > 1) {
+                android.content.Intent base = tasks.get(1).baseIntent;
+                if (base != null && base.getComponent() != null) {
+                    String pkg = base.getComponent().getPackageName();
+                    if (pkg != null && !pkg.equals(getPackageName())) lastForegroundPackage = pkg;
+                }
+            }
+        } catch (Exception ignored) { }
         if (wantsAllApps(getIntent())) home.showAllApps();
         openFrom(getIntent());
         PowerOn.created(this);   // Home Settings > At power-on (#61)

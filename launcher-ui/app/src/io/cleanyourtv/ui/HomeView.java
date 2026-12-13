@@ -2669,7 +2669,13 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     }
 
     private void back() {
-        if (sheetOpen) {
+        if (sheetOpen && HomeActivity.lastForegroundPackage != null) {
+            String pkg = HomeActivity.lastForegroundPackage;
+            HomeActivity.lastForegroundPackage = null;
+            android.content.Intent launch = getContext().getPackageManager().getLaunchIntentForPackage(pkg);
+            if (launch != null) { getContext().startActivity(launch.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); return; }
+            closeSheet();
+        } else if (sheetOpen) {
             closeSheet();
         } else if (zone == Z_DRAWER || zone == WIDGETS) {
             closeDrawer();

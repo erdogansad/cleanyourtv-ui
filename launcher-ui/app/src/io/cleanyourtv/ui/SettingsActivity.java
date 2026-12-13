@@ -691,6 +691,7 @@ public class SettingsActivity extends Activity {
                 {"home", Strings.get(R.string.home_screen)},
                 {"tmdb:explore", Strings.get(R.string.explore_movies_and_shows)},
                 {"tmdb:watchlist", Strings.get(R.string.my_watchlist_tmdb)},
+                {"apps", Strings.get(R.string.all_apps)},
                 {"live", Strings.get(R.string.live_tv_2)},
                 {RemoteKeys.NEXT_INPUT, Strings.get(R.string.next_hdmi_input)},
                 {RemoteKeys.INPUTS, Strings.get(R.string.hdmi_inputs)},

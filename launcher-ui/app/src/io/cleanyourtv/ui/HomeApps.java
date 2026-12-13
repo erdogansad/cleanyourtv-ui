@@ -641,7 +641,10 @@ final class HomeApps {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             a.startActivity(intent, ActivityOptions.makeScaleUpAnimation(from, x, y, Math.max(w, 1), Math.max(h, 1)).toBundle());
-            if (it.kind == APP) Recent.note(a, it.pkg);   // the shelf's "Last opened first" (#63)
+            if (it.kind == APP) {
+                Recent.note(a, it.pkg);   // the shelf's "Last opened first" (#63)
+                HomeActivity.lastForegroundPackage = it.pkg;   // for All Apps' Back to return to it
+            }
             return true;
         } catch (ActivityNotFoundException | SecurityException e) {
             AppLog.w("couldn't open " + it.label + ": " + e.getMessage());

@@ -224,6 +224,9 @@ final class RemoteKeys {
             case "tmdb:watchlist":
                 return new Intent().setClassName(c, ExploreActivity.class.getName()).putExtra(ExploreActivity.EXTRA_SECTION, "watchlist")
                         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            case "apps":   // the home screen's "All Apps" sheet
+                return new Intent(Intent.ACTION_ALL_APPS).setClassName(c, HomeActivity.class.getName())
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             case NEXT_INPUT: {
                 HomeApps.Item next = nextInput(c);
                 if (next == null) return null;
